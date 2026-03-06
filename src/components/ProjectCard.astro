@@ -1,0 +1,170 @@
+---
+/**
+ * Project Card Component
+ * Reusable card for displaying project information
+ */
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  technologies: string[];
+  link?: string;
+  github?: string;
+}
+
+const { title, description, image, technologies, link, github } = Astro.props as Props;
+---
+
+<article class="project-card">
+  {
+    image && (
+      <a href={link || github} class="project-image-link" target="_blank" rel="noopener">
+        <img src={image} alt={title} class="project-image" />
+      </a>
+    )
+  }
+
+  <div class="project-content">
+    <h3 class="project-title">{title}</h3>
+    <p class="project-description">{description}</p>
+
+    <div class="project-tech">
+      {technologies.map((tech) => <span class="tech-tag">{tech}</span>)}
+    </div>
+
+    <div class="project-links">
+      {
+        link && (
+          <a href={link} target="_blank" rel="noopener" class="project-link">
+            Voir le projet
+          </a>
+        )
+      }
+      {
+        github && (
+          <a href={github} target="_blank" rel="noopener" class="project-link github-link">
+            GitHub
+          </a>
+        )
+      }
+    </div>
+  </div>
+</article>
+
+<style>
+  .project-card {
+    background-color: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--rounded-lg);
+    overflow: hidden;
+    transition: all var(--transition-base);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .project-card:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-4px);
+  }
+
+  .project-image-link {
+    display: block;
+    overflow: hidden;
+    height: 200px;
+  }
+
+  .project-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--transition-base);
+  }
+
+  .project-card:hover .project-image {
+    transform: scale(1.05);
+  }
+
+  .project-content {
+    padding: var(--spacing-lg);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .project-title {
+    font-size: var(--font-size-xl);
+    font-weight: 600;
+    margin: 0 0 var(--spacing-md) 0;
+    color: var(--text-primary);
+  }
+
+  .project-description {
+    color: var(--text-secondary);
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-relaxed);
+    margin: 0 0 var(--spacing-md) 0;
+    flex-grow: 1;
+  }
+
+  .project-tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-md);
+  }
+
+  .tech-tag {
+    display: inline-block;
+    background-color: var(--bg-secondary);
+    color: var(--primary);
+    padding: var(--spacing-xs) var(--spacing-md);
+    border-radius: var(--rounded-full);
+    font-size: var(--font-size-xs);
+    font-weight: 500;
+  }
+
+  .project-links {
+    display: flex;
+    gap: var(--spacing-md);
+  }
+
+  .project-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm) var(--spacing-md);
+    background-color: var(--primary);
+    color: white;
+    border-radius: var(--rounded-md);
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+    transition: all var(--transition-fast);
+    text-decoration: none;
+  }
+
+  .project-link:hover {
+    background-color: var(--primary-dark);
+    transform: translateX(4px);
+  }
+
+  .github-link {
+    background-color: transparent;
+    color: var(--primary);
+    border: 1px solid var(--primary);
+  }
+
+  .github-link:hover {
+    background-color: var(--primary);
+    color: white;
+  }
+
+  @media (max-width: 768px) {
+    .project-content {
+      padding: var(--spacing-md);
+    }
+
+    .project-title {
+      font-size: var(--font-size-lg);
+    }
+  }
+</style>

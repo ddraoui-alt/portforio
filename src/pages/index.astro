@@ -1,0 +1,196 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import Hero from "../components/Hero.astro";
+import Section from "../components/Section.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import TimelineCard from "../components/TimelineCard.astro";
+import { portfolio } from "../data/portfolio";
+
+// Filter featured projects
+const featuredProjects = portfolio.projects.filter((p) => p.featured);
+const firstEducation = portfolio.education[0];
+const firstExperience = portfolio.experience[0];
+---
+
+<MainLayout title="Douae Draoui | Portfolio Web" description="Portfolio de Douae Draoui - Développeur web passionné par les technologies modernes">
+  <!-- Hero Section -->
+  <Hero
+    title={portfolio.personal.name}
+    subtitle={portfolio.personal.title}
+    description={portfolio.personal.bio}
+    cta={{ text: "Découvrir mes projets", href: "/projects" }}
+  />
+
+  <!-- About Section -->
+  <Section id="about" title="À propos">
+    <div class="grid grid-cols-2 gap-2xl">
+      <div>
+        <h3>Qui suis-je ?</h3>
+        <p>{portfolio.personal.shortBio}</p>
+        <p>
+          Je suis actuellement étudiant en Ingénierie Informatique à l'ESISA. Ma passion pour le développement web moderne m'a poussé à maîtriser des frameworks comme Next.js et Astro. J'aime créer des solutions élégantes et performantes.
+        </p>
+      </div>
+
+      <div>
+        <h3>Mes compétences</h3>
+        <div class="skills-list">
+          {
+            portfolio.skills.map((skillGroup) => (
+              <div class="skill-group">
+                <h4>{skillGroup.category}</h4>
+                <div class="skill-tags">
+                  {skillGroup.items.map((skill) => (
+                    <span class="skill-tag">{skill}</span>
+                  ))}
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <!-- Featured Projects Section -->
+  <Section title="Projets en vedette" subtitle="Mes réalisations les plus récentes et intéressantes">
+    <div class="projects-grid">
+      {
+        featuredProjects.map((project) => (
+          <ProjectCard
+            title={project.title}
+            description={project.description}
+            image={project.image}
+            technologies={project.technologies}
+            link={project.link}
+            github={project.github}
+          />
+        ))
+      }
+    </div>
+  </Section>
+
+  <!-- Education Section -->
+  {
+    firstEducation && (
+      <Section title="Formation" subtitle="Mon parcours académique">
+        <TimelineCard
+          title={firstEducation.school}
+          subtitle={firstEducation.degree}
+          period={firstEducation.year}
+          description={firstEducation.description}
+        />
+      </Section>
+    )
+  }
+
+  <!-- Experience Section -->
+  {
+    firstExperience && (
+      <Section title="Expérience" subtitle="Mon expérience professionnelle et académique">
+        <TimelineCard
+          title={firstExperience.company}
+          subtitle={firstExperience.position}
+          period={firstExperience.period}
+          description={firstExperience.description}
+          achievements={firstExperience.achievements}
+        />
+      </Section>
+    )
+  }
+
+  <!-- CTA Section -->
+  <Section title="Prêt à collaborer ?" subtitle="N'hésitez pas à me contacter pour vos projets ou opportunités">
+    <div class="cta-buttons">
+      <a href="/contact" class="button button-primary">Me contacter</a>
+      <a href="https://github.com/ddraoui-alt" target="_blank" rel="noopener" class="button button-secondary"
+        >Voir mon GitHub</a
+      >
+    </div>
+  </Section>
+</MainLayout>
+
+<style>
+  .grid {
+    display: grid;
+    gap: var(--spacing-2xl);
+  }
+
+  .grid-cols-2 {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  }
+
+  .gap-2xl {
+    gap: var(--spacing-2xl);
+  }
+
+  h3 {
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-lg);
+  }
+
+  p {
+    color: var(--text-secondary);
+    line-height: var(--line-height-relaxed);
+  }
+
+  .skills-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+  }
+
+  .skill-group h4 {
+    font-size: var(--font-size-lg);
+    font-weight: 600;
+    margin: 0 0 var(--spacing-md) 0;
+    color: var(--primary);
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
+  }
+
+  .skill-tag {
+    display: inline-block;
+    background-color: var(--bg-secondary);
+    color: var(--primary);
+    padding: var(--spacing-sm) var(--spacing-md);
+    border-radius: var(--rounded-full);
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--spacing-2xl);
+  }
+
+  .cta-buttons {
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-lg);
+    flex-wrap: wrap;
+  }
+
+  @media (max-width: 768px) {
+    .grid-cols-2 {
+      grid-template-columns: 1fr;
+    }
+
+    .projects-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .cta-buttons {
+      flex-direction: column;
+    }
+
+    .cta-buttons a {
+      width: 100%;
+    }
+  }
+</style>

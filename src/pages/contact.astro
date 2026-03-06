@@ -1,0 +1,249 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import Section from "../components/Section.astro";
+import { portfolio } from "../data/portfolio";
+---
+
+<MainLayout title="Contact | Douae Draoui" description="Contactez-moi pour discuter de vos projets ou opportunités de collaboration">
+  <!-- Hero Section for Contact -->
+  <div class="contact-hero">
+    <div class="container">
+      <h1>Me Contacter</h1>
+      <p>N'hésitez pas à me atteindre pour discuter de vos projets, opportunités ou simplement pour échanger.</p>
+    </div>
+  </div>
+
+  <!-- Contact Information -->
+  <Section title="Moyens de contact" maxWidth="container-md">
+    <div class="contact-methods">
+      <div class="contact-card">
+        <h3>Email</h3>
+        <a href={`mailto:${portfolio.personal.email}`} class="contact-link">
+          {portfolio.personal.email}
+        </a>
+      </div>
+
+      <div class="contact-card">
+        <h3>LinkedIn</h3>
+        <a href={portfolio.social.linkedin} target="_blank" rel="noopener" class="contact-link">
+          Voir mon profil
+        </a>
+      </div>
+
+      <div class="contact-card">
+        <h3>GitHub</h3>
+        <a href={portfolio.social.github} target="_blank" rel="noopener" class="contact-link">
+          Voir mes projets
+        </a>
+      </div>
+    </div>
+  </Section>
+
+  <!-- Contact Form -->
+  <Section title="Envoyer me un message" maxWidth="container-sm">
+    <form class="contact-form" action="https://formspree.io/f/xyzzzzzz" method="POST">
+      <!-- Note: Replace xyzzzzzz with your Formspree ID -->
+
+      <div class="form-group">
+        <label for="name">Nom complet *</label>
+        <input type="text" id="name" name="name" required />
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email *</label>
+        <input type="email" id="email" name="email" required />
+      </div>
+
+      <div class="form-group">
+        <label for="subject">Sujet *</label>
+        <input type="text" id="subject" name="subject" required />
+      </div>
+
+      <div class="form-group">
+        <label for="message">Message *</label>
+        <textarea id="message" name="message" rows="5" required></textarea>
+      </div>
+
+      <button type="submit" class="button button-primary">Envoyer le message</button>
+    </form>
+
+    <p class="form-note">
+      <strong>Note:</strong> Ce formulaire n'est pas configuré avec un backend. Pour un formulaire fonctionnel, intégrez Formspree, EmailJS ou un autre service.
+    </p>
+  </Section>
+
+  <!-- Social Links Section -->
+  <Section title="Mes réseaux sociaux">
+    <div class="social-links">
+      <a href={portfolio.social.github} target="_blank" rel="noopener" class="social-button">
+        <span>GitHub</span>
+      </a>
+      <a href={portfolio.social.linkedin} target="_blank" rel="noopener" class="social-button">
+        <span>LinkedIn</span>
+      </a>
+      <a href={`mailto:${portfolio.personal.email}`} class="social-button">
+        <span>Email</span>
+      </a>
+    </div>
+  </Section>
+</MainLayout>
+
+<style>
+  .contact-hero {
+    background: linear-gradient(135deg, var(--bg-primary), var(--bg-secondary));
+    padding: 4rem var(--spacing-lg) 2rem;
+    text-align: center;
+  }
+
+  .contact-hero h1 {
+    font-size: clamp(2rem, 8vw, 3rem);
+    margin-bottom: var(--spacing-lg);
+    color: var(--primary);
+  }
+
+  .contact-hero p {
+    font-size: var(--font-size-lg);
+    color: var(--text-secondary);
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .contact-methods {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--spacing-xl);
+    margin-bottom: var(--spacing-3xl);
+  }
+
+  .contact-card {
+    background-color: var(--bg-secondary);
+    padding: var(--spacing-lg);
+    border-radius: var(--rounded-lg);
+    border-left: 4px solid var(--primary);
+    text-align: center;
+    transition: all var(--transition-base);
+  }
+
+  .contact-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .contact-card h3 {
+    margin: 0 0 var(--spacing-md) 0;
+    color: var(--primary);
+  }
+
+  .contact-link {
+    color: var(--text-primary);
+    font-weight: 500;
+    text-decoration: none;
+    transition: color var(--transition-fast);
+  }
+
+  .contact-link:hover {
+    color: var(--primary);
+  }
+
+  /* Contact Form Styles */
+  .contact-form {
+    background-color: var(--bg-secondary);
+    padding: var(--spacing-2xl);
+    border-radius: var(--rounded-lg);
+    border: 1px solid var(--border-color);
+  }
+
+  .form-group {
+    margin-bottom: var(--spacing-lg);
+  }
+
+  .form-group label {
+    display: block;
+    margin-bottom: var(--spacing-sm);
+    font-weight: 500;
+    color: var(--text-primary);
+  }
+
+  .form-group input,
+  .form-group textarea {
+    width: 100%;
+    padding: var(--spacing-md);
+    border: 1px solid var(--border-color);
+    border-radius: var(--rounded-md);
+    font-family: inherit;
+    font-size: var(--font-size-base);
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  }
+
+  .form-group input:focus,
+  .form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.1);
+  }
+
+  .form-group textarea {
+    resize: vertical;
+  }
+
+  .contact-form button {
+    width: 100%;
+  }
+
+  .form-note {
+    margin-top: var(--spacing-lg);
+    padding: var(--spacing-md);
+    background-color: var(--bg-primary);
+    border-left: 3px solid var(--accent);
+    border-radius: var(--rounded-md);
+    color: var(--text-secondary);
+    font-size: var(--font-size-sm);
+  }
+
+  /* Social Links */
+  .social-links {
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-lg);
+    flex-wrap: wrap;
+  }
+
+  .social-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-md) var(--spacing-xl);
+    background-color: var(--primary);
+    color: white;
+    border-radius: var(--rounded-lg);
+    font-weight: 600;
+    text-decoration: none;
+    transition: all var(--transition-fast);
+  }
+
+  .social-button:hover {
+    background-color: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+  }
+
+  @media (max-width: 768px) {
+    .contact-hero {
+      padding: 2rem var(--spacing-lg) 1.5rem;
+    }
+
+    .contact-form {
+      padding: var(--spacing-lg);
+    }
+
+    .social-links {
+      flex-direction: column;
+    }
+
+    .social-button {
+      width: 100%;
+    }
+  }
+</style>

@@ -1,0 +1,150 @@
+---
+/**
+ * Experience/Education Card Component
+ * Displays timeline-style experience or education items
+ */
+
+interface Props {
+  title: string;
+  subtitle: string;
+  period: string;
+  description: string;
+  achievements?: string[];
+}
+
+const { title, subtitle, period, description, achievements } = Astro.props;
+---
+
+<article class="timeline-card">
+  <div class="timeline-marker"></div>
+
+  <div class="timeline-content">
+    <div class="timeline-header">
+      <h3 class="timeline-title">{title}</h3>
+      <span class="timeline-period">{period}</span>
+    </div>
+
+    <p class="timeline-subtitle">{subtitle}</p>
+    <p class="timeline-description">{description}</p>
+
+    {
+      achievements && achievements.length > 0 && (
+        <ul class="timeline-achievements">
+          {achievements.map((achievement) => (
+            <li>{achievement}</li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
+</article>
+
+<style>
+  .timeline-card {
+    position: relative;
+    padding-left: var(--spacing-2xl);
+    padding-bottom: var(--spacing-2xl);
+  }
+
+  .timeline-marker {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 12px;
+    height: 12px;
+    background-color: var(--primary);
+    border: 3px solid var(--bg-primary);
+    border-radius: 50%;
+    transition: all var(--transition-fast);
+  }
+
+  .timeline-card:hover .timeline-marker {
+    width: 16px;
+    height: 16px;
+    top: -2px;
+  }
+
+  .timeline-card:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    left: 5px;
+    top: 20px;
+    width: 2px;
+    height: calc(100% + var(--spacing-md));
+    background-color: var(--border-color);
+  }
+
+  .timeline-content {
+    background-color: var(--bg-secondary);
+    padding: var(--spacing-lg);
+    border-radius: var(--rounded-lg);
+    border-left: 3px solid var(--primary);
+  }
+
+  .timeline-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: var(--spacing-md);
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
+  }
+
+  .timeline-title {
+    font-size: var(--font-size-lg);
+    font-weight: 600;
+    margin: 0;
+    color: var(--text-primary);
+  }
+
+  .timeline-period {
+    font-size: var(--font-size-sm);
+    color: var(--text-secondary);
+    font-weight: 500;
+  }
+
+  .timeline-subtitle {
+    color: var(--text-secondary);
+    font-weight: 500;
+    margin: 0 0 var(--spacing-md) 0;
+    font-size: var(--font-size-sm);
+  }
+
+  .timeline-description {
+    color: var(--text-secondary);
+    line-height: var(--line-height-relaxed);
+    margin: 0 0 var(--spacing-md) 0;
+  }
+
+  .timeline-achievements {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .timeline-achievements li {
+    position: relative;
+    padding-left: var(--spacing-lg);
+    margin-bottom: var(--spacing-sm);
+    color: var(--text-secondary);
+    font-size: var(--font-size-sm);
+  }
+
+  .timeline-achievements li::before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    color: var(--primary);
+    font-weight: 600;
+  }
+
+  @media (max-width: 768px) {
+    .timeline-header {
+      flex-direction: column;
+    }
+
+    .timeline-content {
+      padding: var(--spacing-md);
+    }
+  }
+</style>

@@ -1,0 +1,106 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import Section from "../components/Section.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import { portfolio } from "../data/portfolio";
+---
+
+<MainLayout title="Projets | Douae Draoui" description="Découvrez mes projets de développement web et ingénierie informatique">
+  <!-- Hero Section for Projects -->
+  <div class="projects-hero">
+    <div class="container">
+      <h1>Mes Projets</h1>
+      <p>Explorez une sélection de mes projets les plus intéressants réalisés pendant mes études d'ingénierie informatique.</p>
+    </div>
+  </div>
+
+  <!-- All Projects Section -->
+  <Section title="Tous les projets" maxWidth="container">
+    <div class="projects-grid">
+      {
+        portfolio.projects.map((project) => (
+          <ProjectCard
+            title={project.title}
+            description={project.description}
+            image={project.image}
+            technologies={project.technologies}
+            link={project.link}
+            github={project.github}
+          />
+        ))
+      }
+    </div>
+  </Section>
+
+  <!-- Technologies Section -->
+  <Section title="Technologies utilisées">
+    <div class="tech-showcase">
+      {
+        Array.from(new Set(portfolio.projects.flatMap((p) => p.technologies))).map((tech) => (
+          <div class="tech-item">{tech}</div>
+        ))
+      }
+    </div>
+  </Section>
+</MainLayout>
+
+<style>
+  .projects-hero {
+    background: linear-gradient(135deg, var(--bg-primary), var(--bg-secondary));
+    padding: 4rem var(--spacing-lg) 2rem;
+    text-align: center;
+  }
+
+  .projects-hero h1 {
+    font-size: clamp(2rem, 8vw, 3.5rem);
+    margin-bottom: var(--spacing-lg);
+    color: var(--primary);
+  }
+
+  .projects-hero p {
+    font-size: var(--font-size-lg);
+    color: var(--text-secondary);
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: var(--spacing-2xl);
+  }
+
+  .tech-showcase {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
+    justify-content: center;
+  }
+
+  .tech-item {
+    display: inline-block;
+    background-color: var(--bg-secondary);
+    color: var(--primary);
+    padding: var(--spacing-md) var(--spacing-lg);
+    border-radius: var(--rounded-full);
+    font-weight: 500;
+    border: 1px solid var(--border-color);
+    transition: all var(--transition-fast);
+  }
+
+  .tech-item:hover {
+    background-color: var(--primary);
+    color: white;
+    transform: translateY(-2px);
+  }
+
+  @media (max-width: 768px) {
+    .projects-hero {
+      padding: 2rem var(--spacing-lg) 1.5rem;
+    }
+
+    .projects-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

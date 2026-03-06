@@ -1,0 +1,226 @@
+---
+/**
+ * Main Layout Component
+ * Base layout used by all pages with header and footer
+ */
+import "../styles/globals.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title = "Portfolio | Douae Draoui", description = "Portfolio web de Douae Draoui" } = Astro.props as Props;
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Preconnect to external resources -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <!-- Meta Tags -->
+    <meta name="theme-color" content="#1a73e8" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  </head>
+
+  <body>
+    <!-- Header Navigation -->
+    <header class="header">
+      <nav class="navbar">
+        <div class="container">
+          <div class="navbar-content">
+            <a href="/" class="logo" aria-label="Accueil">
+              <span class="logo-text">DD</span>
+            </a>
+
+            <ul class="nav-links">
+              <li><a href="/" class="nav-link">Accueil</a></li>
+              <li><a href="/#about" class="nav-link">À propos</a></li>
+              <li><a href="/projects" class="nav-link">Projets</a></li>
+              <li><a href="/contact" class="nav-link">Contact</a></li>
+            </ul>
+
+            <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+              <span class="theme-icon">🌙</span>
+            </button>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+      <slot />
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <p>&copy; 2026 Douae Draoui. Tous droits réservés.</p>
+          <div class="footer-links">
+            <a href="https://github.com/ddraoui-alt" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="mailto:d.draoui@esisa.ac.ma">Email</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Theme Toggle Script -->
+    <script>
+      const themeToggle = document.getElementById("theme-toggle");
+      const html = document.documentElement;
+
+      // Check for saved theme preference or default to light
+      const currentTheme = localStorage.getItem("theme") || "light";
+      html.setAttribute("data-theme", currentTheme);
+      updateThemeIcon(currentTheme);
+
+      themeToggle?.addEventListener("click", () => {
+        const newTheme = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        html.setAttribute("data-theme", newTheme);
+        localStorage.setItem("theme", newTheme);
+        updateThemeIcon(newTheme);
+      });
+
+      function updateThemeIcon(theme: string) {
+        if (themeToggle) {
+          themeToggle.textContent = theme === "dark" ? "☀️" : "🌙";
+        }
+      }
+    </script>
+
+    <style>
+      /* Header Styles */
+      .header {
+        background-color: var(--bg-primary);
+        border-bottom: 1px solid var(--border-color);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        box-shadow: var(--shadow-sm);
+      }
+
+      .navbar {
+        padding: var(--spacing-md) 0;
+      }
+
+      .navbar-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        font-size: var(--font-size-2xl);
+        font-weight: 700;
+        color: var(--primary);
+        transition: color var(--transition-fast);
+      }
+
+      .logo:hover {
+        color: var(--primary-dark);
+      }
+
+      .logo-text {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2.5rem;
+        height: 2.5rem;
+        background-color: var(--primary);
+        color: white;
+        border-radius: var(--rounded-full);
+        font-size: var(--font-size-lg);
+      }
+
+      .nav-links {
+        display: flex;
+        list-style: none;
+        gap: var(--spacing-xl);
+        margin: 0;
+        padding: 0;
+      }
+
+      .nav-link {
+        color: var(--text-primary);
+        font-weight: 500;
+        transition: color var(--transition-fast);
+        text-decoration: none;
+      }
+
+      .nav-link:hover {
+        color: var(--primary);
+      }
+
+      .theme-toggle {
+        background: none;
+        border: none;
+        cursor: pointer;
+        font-size: var(--font-size-xl);
+        padding: 0;
+      }
+
+      /* Main Content */
+      main {
+        min-height: calc(100vh - 200px);
+      }
+
+      /* Footer Styles */
+      .footer {
+        background-color: var(--bg-secondary);
+        border-top: 1px solid var(--border-color);
+        padding: var(--spacing-3xl) 0;
+        margin-top: var(--spacing-3xl);
+      }
+
+      .footer-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: var(--spacing-lg);
+      }
+
+      .footer-links {
+        display: flex;
+        gap: var(--spacing-lg);
+      }
+
+      .footer-links a {
+        color: var(--text-secondary);
+        font-weight: 500;
+        transition: color var(--transition-fast);
+      }
+
+      .footer-links a:hover {
+        color: var(--primary);
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .nav-links {
+          gap: var(--spacing-md);
+          font-size: var(--font-size-sm);
+        }
+
+        .footer-content {
+          flex-direction: column;
+          text-align: center;
+        }
+      }
+    </style>
+  </body>
+</html>
