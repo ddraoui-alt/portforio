@@ -14,7 +14,7 @@ interface Props {
 const { id, title, subtitle, maxWidth = "container" } = Astro.props;
 ---
 
-<section {id} class=`section ${maxWidth}`}>
+<section {id} class={`section ${maxWidth}`}>
   <div class="section-header">
     <h2 class="section-title">{title}</h2>
     {subtitle && <p class="section-subtitle">{subtitle}</p>}
@@ -25,6 +25,7 @@ const { id, title, subtitle, maxWidth = "container" } = Astro.props;
 <style>
   .section {
     padding: var(--spacing-3xl) var(--spacing-lg);
+    animation: pageEnter var(--transition-smooth) forwards;
   }
 
   .container {
@@ -58,7 +59,10 @@ const { id, title, subtitle, maxWidth = "container" } = Astro.props;
     font-size: var(--font-size-3xl);
     font-weight: 700;
     margin: 0 0 var(--spacing-md) 0;
-    color: var(--text-primary);
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
   }
 
   .section-subtitle {
@@ -70,6 +74,49 @@ const { id, title, subtitle, maxWidth = "container" } = Astro.props;
     margin-right: auto;
   }
 
+  /* Bento Grid Layout */
+  .bento-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--spacing-lg);
+    width: 100%;
+  }
+
+  @media (min-width: 1024px) {
+    .bento-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .bento-grid .bento-item:nth-child(1) {
+      grid-column: span 2;
+      grid-row: span 2;
+    }
+
+    .bento-grid .bento-item:nth-child(4) {
+      grid-column: span 2;
+    }
+  }
+
+  .bento-item {
+    background: var(--bg-glass);
+    backdrop-filter: var(--backdrop-blur-md);
+    border: 1px solid var(--border-glass);
+    border-radius: var(--rounded-xl);
+    padding: var(--spacing-xl);
+    transition: all var(--transition-smooth);
+    box-shadow: var(--shadow-md);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .bento-item:hover {
+    border-color: var(--primary);
+    box-shadow: var(--shadow-glow);
+    transform: translateY(-6px);
+    background: linear-gradient(135deg, rgba(212, 165, 116, 0.05), rgba(42, 63, 95, 0.05));
+  }
+
   @media (max-width: 768px) {
     .section {
       padding: var(--spacing-2xl) var(--spacing-lg);
@@ -79,8 +126,8 @@ const { id, title, subtitle, maxWidth = "container" } = Astro.props;
       font-size: var(--font-size-2xl);
     }
 
-    .section-subtitle {
-      font-size: var(--font-size-base);
+    .bento-grid {
+      grid-template-columns: 1fr;
     }
   }
 </style>

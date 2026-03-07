@@ -1,35 +1,38 @@
 /**
  * Global styles for the portfolio
- * Minimaliste and professional design
+ * Modern, elegant dark theme with blue/purple gradients
  */
 
 :root {
-  /* Modern Dark Theme - Blue/Purple Gradients */
-  --primary: #6366f1;
-  --primary-dark: #4f46e5;
-  --primary-light: #818cf8;
-  --secondary: #a855f7;
-  --secondary-dark: #9333ea;
-  --accent: #06b6d4;
-  --accent-light: #22d3ee;
-  --success: #10b981;
-  --danger: #ef4444;
-  --warning: #f97316;
+  /* Luxe Dark Navy + Rose Gold Theme */
+  --primary: #d4a574;        /* Rose Gold */
+  --primary-dark: #b8885f;   /* Darker Rose Gold */
+  --primary-light: #e8c9a0;  /* Light Rose Gold */
+  --secondary: #2a3f5f;      /* Navy Blue */
+  --secondary-dark: #1a2840; /* Dark Navy */
+  --accent: #d4a574;         /* Rose Gold Accent */
+  --accent-light: #e8c9a0;   /* Light Rose Gold */
+  --success: #6b9d8f;        /* Soft Teal (luxury) */
+  --danger: #e8746b;         /* Soft Coral */
+  --warning: #d4a574;        /* Rose Gold */
 
-  /* Modern Gradient Accents - Blue to Purple */
-  --gradient-primary: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
-  --gradient-accent: linear-gradient(135deg, #06b6d4 0%, #06b6d4 100%);
-  --gradient-success: linear-gradient(135deg, #10b981, #059669);
+  /* Modern Gradient Accents - Navy to Rose Gold */
+  --gradient-primary: linear-gradient(135deg, #d4a574 0%, #e8c9a0 100%);
+  --gradient-accent: linear-gradient(135deg, #2a3f5f 0%, #3d5a84 100%);
+  --gradient-success: linear-gradient(135deg, #6b9d8f, #5a8b7d);
+  --gradient-text: linear-gradient(135deg, #d4a574, #e8c9a0);
 
-  /* Dark Primary Colors - Modern Elegance */
-  --bg-primary: #0a0e27;
-  --bg-secondary: #141829;
-  --bg-tertiary: #1f2937;
-  --bg-quaternary: #2d3748;
-  --text-primary: #f1f5f9;
-  --text-secondary: #cbd5e1;
-  --text-light: #94a3b8;
-  --border-color: #334155;
+  /* Dark Luxury Colors - Navy Background */
+  --bg-primary: #0f1419;      /* Very Dark Navy */
+  --bg-secondary: #1a1f2e;    /* Dark Navy */
+  --bg-tertiary: #252d3d;     /* Medium Navy */
+  --bg-quaternary: #323a4a;   /* Lighter Navy */
+  --bg-glass: rgba(26, 31, 46, 0.8);
+  --text-primary: #f5ede4;    /* Off-white/Cream */
+  --text-secondary: #c9bfb7;  /* Muted Taupe */
+  --text-light: #9b938b;      /* Dark Taupe */
+  --border-color: #3d4558;
+  --border-glass: rgba(212, 165, 116, 0.15);
 
   /* Light Mode Colors (fallback) */
   --bg-primary-light: #ffffff;
@@ -66,12 +69,13 @@
   --line-height-normal: 1.5;
   --line-height-relaxed: 1.75;
 
-  /* Shadows - Modern Blue/Purple Tint */
-  --shadow-sm: 0 2px 8px rgba(99, 102, 241, 0.08);
-  --shadow-md: 0 8px 16px rgba(99, 102, 241, 0.12);
-  --shadow-lg: 0 16px 32px rgba(168, 85, 247, 0.15);
-  --shadow-xl: 0 24px 48px rgba(99, 102, 241, 0.2);
-  --shadow-glow: 0 0 20px rgba(168, 85, 247, 0.3);
+  /* Shadows - Luxury Rose Gold Tint */
+  --shadow-sm: 0 2px 8px rgba(212, 165, 116, 0.06);
+  --shadow-md: 0 8px 16px rgba(212, 165, 116, 0.1);
+  --shadow-lg: 0 16px 32px rgba(212, 165, 116, 0.12);
+  --shadow-xl: 0 24px 48px rgba(212, 165, 116, 0.15);
+  --shadow-glow: 0 0 20px rgba(212, 165, 116, 0.3), 0 0 40px rgba(212, 165, 116, 0.15);
+  --shadow-inner-glow: inset 0 1px 0 rgba(212, 165, 116, 0.2);
 
   /* Border Radius */
   --rounded-sm: 0.25rem;
@@ -85,6 +89,13 @@
   --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
   --transition-base: 300ms cubic-bezier(0.4, 0, 0.2, 1);
   --transition-slow: 500ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-smooth: 400ms cubic-bezier(0.23, 1, 0.320, 1);
+  --transition-elastic: 600ms cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Glassmorphism Backdrop */
+  --backdrop-blur: blur(10px);
+  --backdrop-blur-md: blur(16px);
+  --backdrop-blur-lg: blur(20px);
 }
 
 /* Dark Mode Support - Modern */
@@ -204,7 +215,7 @@ li {
   margin-bottom: var(--spacing-sm);
 }
 
-/* Buttons */
+/* Buttons - Modern with Glassmorphism & Animations */
 button,
 a.button {
   display: inline-flex;
@@ -216,42 +227,70 @@ a.button {
   border: none;
   border-radius: var(--rounded-lg);
   cursor: pointer;
-  transition: all var(--transition-fast);
+  transition: all var(--transition-smooth);
   text-decoration: none;
+  position: relative;
+  overflow: hidden;
 }
 
-/* Primary Button */
+/* Primary Button - Gradient with Glow */
 .button-primary,
 button.primary,
 a.button.primary {
-  background-color: var(--primary);
-  color: white;
+  background: var(--gradient-primary);
+  color: var(--bg-primary);
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--primary);
+  font-weight: 700;
+}
+
+.button-primary::before,
+button.primary::before,
+a.button.primary::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left var(--transition-base);
 }
 
 .button-primary:hover,
 button.primary:hover,
 a.button.primary:hover {
-  background-color: var(--primary-dark);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-lg);
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: var(--shadow-glow);
+  background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary) 100%);
 }
 
-/* Secondary Button */
+.button-primary:hover::before,
+button.primary:hover::before,
+a.button.primary:hover::before {
+  left: 100%;
+}
+
+/* Secondary Button - Glass Effect with Rose Gold borders */
 .button-secondary,
 button.secondary,
 a.button.secondary {
-  background-color: transparent;
+  background: rgba(42, 63, 95, 0.5);
   color: var(--primary);
-  border: 2px solid var(--primary);
+  border: 1.5px solid var(--primary);
+  backdrop-filter: var(--backdrop-blur);
+  box-shadow: var(--shadow-sm);
+  font-weight: 600;
 }
 
 .button-secondary:hover,
 button.secondary:hover,
 a.button.secondary:hover {
-  background-color: var(--primary);
-  color: white;
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-lg);
+  background: rgba(212, 165, 116, 0.1);
+  border-color: var(--primary-light);
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 0 30px rgba(212, 165, 116, 0.4);
+  color: var(--primary-light);
 }
 
 /* Forms */
@@ -322,5 +361,83 @@ select:focus {
 
   body {
     font-size: var(--font-size-sm);
+  }
+}
+
+/* ===== CUSTOM CURSOR & LUXURY EFFECTS ===== */
+
+html {
+  cursor: none;
+}
+
+body {
+  cursor: none;
+}
+
+/* Custom Cursor Elements */
+.cursor-dot {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  background: var(--primary);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.6;
+  box-shadow: 0 0 10px var(--primary);
+  transition: all var(--transition-fast);
+}
+
+.cursor-dot-outline {
+  position: fixed;
+  width: 32px;
+  height: 32px;
+  border: 2px solid var(--primary);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  opacity: 0.3;
+  transition: all var(--transition-smooth);
+}
+
+/* Interactive Elements - Show cursor on hover */
+button,
+a,
+input,
+textarea,
+select,
+[role="button"],
+.interactive {
+  cursor: pointer;
+}
+
+/* Page Transitions */
+body {
+  --transition-page: 0.4s ease-in-out;
+}
+
+.page-transition {
+  animation: pageEnter var(--transition-page) forwards;
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pageExit {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(20px);
   }
 }

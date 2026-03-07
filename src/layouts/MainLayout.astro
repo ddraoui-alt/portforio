@@ -383,5 +383,71 @@ const { title = "Portfolio | Douae Draoui", description = "Portfolio web de Doua
         }
       }
     </style>
+
+    <!-- Custom Cursor Script -->
+    <script>
+      // Create cursor elements
+      const cursorDot = document.createElement("div");
+      const cursorOutline = document.createElement("div");
+      cursorDot.className = "cursor-dot";
+      cursorOutline.className = "cursor-dot-outline";
+      document.body.appendChild(cursorDot);
+      document.body.appendChild(cursorOutline);
+
+      let mouseX = 0;
+      let mouseY = 0;
+      let outlineX = 0;
+      let outlineY = 0;
+
+      document.addEventListener("mousemove", (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+
+        // Update dot position
+        cursorDot.style.left = mouseX - 4 + "px";
+        cursorDot.style.top = mouseY - 4 + "px";
+      });
+
+      // Smooth animation for outline
+      function animateCursor() {
+        outlineX += (mouseX - outlineX) * 0.2;
+        outlineY += (mouseY - outlineY) * 0.2;
+
+        cursorOutline.style.left = outlineX - 16 + "px";
+        cursorOutline.style.top = outlineY - 16 + "px";
+
+        requestAnimationFrame(animateCursor);
+      }
+
+      animateCursor();
+
+      // Magnetic effect on interactive elements
+      const interactiveElements = document.querySelectorAll("button, a, input, [role='button']");
+
+      interactiveElements.forEach((element) => {
+        element.addEventListener("mouseenter", () => {
+          cursorDot.style.transform = "scale(0.5)";
+          cursorDot.style.opacity = "0.8";
+          cursorOutline.style.borderColor = "rgba(212, 165, 116, 0.8)";
+          cursorOutline.style.width = "40px";
+          cursorOutline.style.height = "40px";
+        });
+
+        element.addEventListener("mouseleave", () => {
+          cursorDot.style.transform = "scale(1)";
+          cursorDot.style.opacity = "0.6";
+          cursorOutline.style.borderColor = "rgba(212, 165, 116, 0.3)";
+          cursorOutline.style.width = "32px";
+          cursorOutline.style.height = "32px";
+        });
+      });
+
+      // Hide cursor on mobile
+      if (window.matchMedia("(max-width: 768px)").matches) {
+        cursorDot.style.display = "none";
+        cursorOutline.style.display = "none";
+        document.documentElement.style.cursor = "auto";
+      }
+    </script>
   </body>
 </html>
