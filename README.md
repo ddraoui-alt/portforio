@@ -2,6 +2,8 @@
 
 Un portfolio web moderne et responsive construite avec **Astro**, **TypeScript**, et **CSS moderne**. Design minimaliste professionnel avec support du mode sombre.
 
+🌐 **[Voir le portfolio en direct](https://portfolio-douae-draoui.vercel.app)** - Déployé sur Vercel
+
 ## 📋 Caractéristiques
 
 - ✨ **Design Minimaliste Professionnel** - Interface épurée et moderne
@@ -133,6 +135,10 @@ Les couleurs sont définies comme variables CSS dans `src/styles/globals.css`:
 
 ## 🌐 Déploiement sur Vercel
 
+### ✨ Déploiement Actif
+
+**✅ Site actuellement en direct:** [https://portfolio-douae-draoui.vercel.app](https://portfolio-douae-draoui.vercel.app)
+
 ### Méthode 1: Déploiement Automatique (Recommandé)
 
 1. Créez un compte sur [Vercel.com](https://vercel.com)
@@ -161,12 +167,12 @@ npm run build
 
 ## ✅ Checklist de Déploiement
 
-- [ ] Mettre à jour `src/data/portfolio.ts` avec vos infos
-- [ ] Tester localement: `npm run dev`
-- [ ] Vérifier le build: `npm run build`
-- [ ] Pousser sur GitHub
-- [ ] Connecter à Vercel
-- [ ] Vérifier le site déployé
+- [x] Mettre à jour `src/data/portfolio.ts` avec vos infos
+- [x] Tester localement: `npm run dev`
+- [x] Vérifier le build: `npm run build`
+- [x] Pousser sur GitHub
+- [x] Connecter à Vercel
+- [x] Vérifier le site déployé: **[portfolio-douae-draoui.vercel.app](https://portfolio-douae-draoui.vercel.app)**
 - [ ] Ajouter l'URL au profil LinkedIn
 
 ## 📱 Intégration Formspree (Contact)
@@ -210,5 +216,5 @@ Ce projet est open source. Libre d'utilisation pour usage personnel.
 
 ---
 
-**Dernière mise à jour:** Mars 2026
+**Dernière mise à jour:** Mars 2026 ✨ Déploiement Vercel actif
 **Créé avec ❤️ par Douae Draoui**
