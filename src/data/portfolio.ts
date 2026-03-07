@@ -19,7 +19,7 @@ export const portfolio = {
   // Social Links
   social: {
     github: "https://github.com/ddraoui-alt",
-    linkedin: "https://www.linkedin.com/in/douae-draoui/",
+    linkedin: "https://www.linkedin.com/public-profile/settings/",
     twitter: "https://twitter.com", // Update or remove
     portfolio: "https://douae-portfolio.vercel.app",
   },
