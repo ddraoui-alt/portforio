@@ -1,0 +1,394 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import Section from "../components/Section.astro";
+import TimelineCard from "../components/TimelineCard.astro";
+import { portfolio } from "../data/portfolio";
+---
+
+<MainLayout title="À propos | Douae Draoui" description="Découvrez mon parcours, mes compétences et ma passion pour le développement web moderne">
+  <!-- Hero Section -->
+  <div class="about-hero">
+    <div class="container">
+      <h1>À propos de moi</h1>
+      <p class="hero-subtitle">
+        Développeur web passionné par la création de solutions élégantes et performantes
+      </p>
+    </div>
+  </div>
+
+  <!-- Personal Overview -->
+  <Section title="Mon Profil" subtitle="Un peu plus sur qui je suis">
+    <div class="profile-grid">
+      <div class="profile-card glass-card">
+        <div class="profile-header">
+          <h3>{portfolio.personal.name}</h3>
+        </div>
+        <p class="profile-title">{portfolio.personal.title}</p>
+        <p class="profile-bio">{portfolio.personal.bio}</p>
+        <div class="profile-meta">
+          <span>📍 {portfolio.personal.location}</span>
+          <span>✉️ {portfolio.personal.email}</span>
+        </div>
+      </div>
+
+      <div class="profile-card glass-card">
+        <div class="profile-header">
+          <h3>Expertise</h3>
+        </div>
+        <p>
+          Je maîtrise les technologies web modernes et j'aime relever des défis techniques. Passionné par
+          l'apprentissage continu, je reste toujours à jour avec les dernières tendances du développement web.
+        </p>
+        <ul class="expertise-list">
+          <li>✨ Développement Web Full-Stack</li>
+          <li>🚀 Performance et Optimisation</li>
+          <li>🎨 Design Responsive</li>
+          <li>📊 Architecture Logicielle</li>
+        </ul>
+      </div>
+    </div>
+  </Section>
+
+  <!-- Skills Section -->
+  <Section title="Mes Compétences" subtitle="Les technologies et outils maîtrisés">
+    <div class="skills-showcase">
+      {
+        portfolio.skills.map((skillGroup) => (
+          <div class="skill-category glass-card">
+            <div class="skill-header">
+              <h4>{skillGroup.category}</h4>
+            </div>
+            <div class="skills-grid">
+              {skillGroup.items.map((skill) => (
+                <div class="skill-badge">
+                  <span>{skill}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </Section>
+
+  <!-- Education Section -->
+  <Section title="Formation Académique" subtitle="Mon parcours éducatif">
+    <div class="timeline">
+      {
+        portfolio.education.map((edu) => (
+          <TimelineCard
+            title={edu.school}
+            subtitle={edu.degree}
+            period={edu.year}
+            description={edu.description}
+          />
+        ))
+      }
+    </div>
+  </Section>
+
+  <!-- Experience Section -->
+  <Section title="Expérience & Projets Clés" subtitle="Mes accomplissements et réalisations">
+    <div class="timeline">
+      {
+        portfolio.experience.map((exp) => (
+          <TimelineCard
+            title={exp.company}
+            subtitle={exp.position}
+            period={exp.period}
+            description={exp.description}
+            achievements={exp.achievements}
+          />
+        ))
+      }
+    </div>
+  </Section>
+
+  <!-- Achievements Section -->
+  {
+    portfolio.achievements && portfolio.achievements.length > 0 && (
+      <Section title="Accomplissements">
+        <div class="achievements-grid">
+          {portfolio.achievements.map((achievement) => (
+            <div class="achievement-card glass-card">
+              <h4>{achievement.title}</h4>
+              <p>{achievement.description}</p>
+            </div>
+          ))}
+        </div>
+      </Section>
+    )
+  }
+
+  <!-- CTA Section -->
+  <Section title="Commençons à collaborer" subtitle="Vous avez un projet en tête ?">
+    <div class="cta-container">
+      <p>
+        Je suis toujours ouvert à de nouvelles opportunités et à la collaboration. N'hésitez pas à me contacter
+        pour discuter de vos idées ou projets.
+      </p>
+      <div class="cta-buttons">
+        <a href="/contact" class="button button-primary">Me Contacter</a>
+        <a href={portfolio.social.github} target="_blank" rel="noopener" class="button button-secondary"
+          >Voir mon GitHub</a
+        >
+      </div>
+    </div>
+  </Section>
+</MainLayout>
+
+<style>
+  .about-hero {
+    background: linear-gradient(
+      135deg,
+      rgba(59, 130, 246, 0.1),
+      rgba(6, 182, 212, 0.1)
+    );
+    padding: 5rem var(--spacing-lg) 3rem;
+    text-align: center;
+  }
+
+  .about-hero h1 {
+    font-size: clamp(2rem, 8vw, 3.5rem);
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: var(--spacing-lg);
+  }
+
+  .hero-subtitle {
+    font-size: var(--font-size-xl);
+    color: var(--text-secondary);
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .profile-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: var(--spacing-2xl);
+  }
+
+  .profile-card {
+    display: flex;
+    flex-direction: column;
+    padding: var(--spacing-2xl);
+    border-radius: var(--rounded-xl);
+  }
+
+  .profile-header {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-lg);
+    margin-bottom: var(--spacing-lg);
+  }
+
+  .icon-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    border-radius: var(--rounded-xl);
+    color: white;
+  }
+
+  .profile-header h3 {
+    margin: 0;
+    font-size: var(--font-size-2xl);
+    color: var(--text-primary);
+  }
+
+  .profile-title {
+    font-size: var(--font-size-lg);
+    font-weight: 600;
+    color: var(--primary);
+    margin: 0 0 var(--spacing-md) 0;
+  }
+
+  .profile-bio {
+    color: var(--text-secondary);
+    line-height: var(--line-height-relaxed);
+    margin-bottom: var(--spacing-lg);
+  }
+
+  .profile-meta {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    padding-top: var(--spacing-lg);
+    border-top: 1px solid var(--border-color);
+  }
+
+  .profile-meta span {
+    color: var(--text-secondary);
+    font-size: var(--font-size-sm);
+  }
+
+  .expertise-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+  }
+
+  .expertise-list li {
+    color: var(--text-secondary);
+    padding-left: var(--spacing-lg);
+    position: relative;
+  }
+
+  .expertise-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 8px;
+    height: 8px;
+    background: var(--primary);
+    border-radius: 50%;
+  }
+
+  /* Skills Section */
+  .skills-showcase {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--spacing-2xl);
+  }
+
+  .skill-category {
+    padding: var(--spacing-2xl);
+    border-radius: var(--rounded-xl);
+  }
+
+  .skill-header {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-xl);
+    color: var(--primary);
+  }
+
+  .skill-header h4 {
+    margin: 0;
+    font-size: var(--font-size-lg);
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: var(--spacing-md);
+  }
+
+  .skill-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-md);
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    border-radius: var(--rounded-lg);
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    text-align: center;
+    transition: all var(--transition-base);
+  }
+
+  .skill-badge:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(59, 130, 246, 0.3);
+  }
+
+  /* Timeline */
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-2xl);
+  }
+
+  /* Achievements */
+  .achievements-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--spacing-2xl);
+  }
+
+  .achievement-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: var(--spacing-2xl);
+    border-radius: var(--rounded-xl);
+  }
+
+  .achievement-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    border-radius: var(--rounded-lg);
+    color: white;
+    margin-bottom: var(--spacing-lg);
+  }
+
+  .achievement-card h4 {
+    margin: 0 0 var(--spacing-md) 0;
+    color: var(--text-primary);
+  }
+
+  .achievement-card p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: var(--font-size-sm);
+  }
+
+  /* CTA Container */
+  .cta-container {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .cta-container p {
+    font-size: var(--font-size-lg);
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-2xl);
+  }
+
+  .cta-buttons {
+    display: flex;
+    gap: var(--spacing-lg);
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  @media (max-width: 768px) {
+    .profile-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .skills-showcase {
+      grid-template-columns: 1fr;
+    }
+
+    .achievements-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .cta-buttons {
+      flex-direction: column;
+    }
+
+    .cta-buttons a {
+      width: 100%;
+    }
+  }
+</style>

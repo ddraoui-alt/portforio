@@ -24,16 +24,21 @@ const firstExperience = portfolio.experience[0];
   <!-- About Section -->
   <Section id="about" title="À propos">
     <div class="grid grid-cols-2 gap-2xl">
-      <div>
-        <h3>Qui suis-je ?</h3>
+      <div class="about-content glass-card">
+        <div class="section-header">
+          <h3>Qui suis-je ?</h3>
+        </div>
         <p>{portfolio.personal.shortBio}</p>
         <p>
           Je suis actuellement étudiant en Ingénierie Informatique à l'ESISA. Ma passion pour le développement web moderne m'a poussé à maîtriser des frameworks comme Next.js et Astro. J'aime créer des solutions élégantes et performantes.
         </p>
+        <a href="/about" class="learn-more-link">En savoir plus →</a>
       </div>
 
-      <div>
-        <h3>Mes compétences</h3>
+      <div class="skills-content glass-card">
+        <div class="section-header">
+          <h3>Compétences</h3>
+        </div>
         <div class="skills-list">
           {
             portfolio.skills.map((skillGroup) => (
@@ -124,6 +129,24 @@ const firstExperience = portfolio.experience[0];
     gap: var(--spacing-2xl);
   }
 
+  .about-content,
+  .skills-content {
+    padding: var(--spacing-2xl);
+    border-radius: var(--rounded-xl);
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+  }
+
+  .section-header h3 {
+    margin: 0;
+    color: var(--text-primary);
+  }
+
   h3 {
     color: var(--text-primary);
     margin-bottom: var(--spacing-lg);
@@ -132,6 +155,22 @@ const firstExperience = portfolio.experience[0];
   p {
     color: var(--text-secondary);
     line-height: var(--line-height-relaxed);
+  }
+
+  .learn-more-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    margin-top: var(--spacing-lg);
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: none;
+    transition: all var(--transition-fast);
+  }
+
+  .learn-more-link:hover {
+    gap: var(--spacing-md);
+    color: var(--secondary);
   }
 
   .skills-list {
@@ -155,12 +194,18 @@ const firstExperience = portfolio.experience[0];
 
   .skill-tag {
     display: inline-block;
-    background-color: var(--bg-secondary);
-    color: var(--primary);
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
     padding: var(--spacing-sm) var(--spacing-md);
     border-radius: var(--rounded-full);
     font-size: var(--font-size-sm);
     font-weight: 500;
+    transition: all var(--transition-fast);
+  }
+
+  .skill-tag:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
   }
 
   .projects-grid {

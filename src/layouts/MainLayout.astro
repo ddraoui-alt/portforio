@@ -4,6 +4,8 @@
  * Base layout used by all pages with header and footer
  */
 import "../styles/globals.css";
+import "../styles/animations.css";
+import "../styles/glassmorphism.css";
 
 interface Props {
   title?: string;
@@ -46,7 +48,7 @@ const { title = "Portfolio | Douae Draoui", description = "Portfolio web de Doua
 
             <ul class="nav-links">
               <li><a href="/" class="nav-link">Accueil</a></li>
-              <li><a href="/#about" class="nav-link">À propos</a></li>
+              <li><a href="/about" class="nav-link">À propos</a></li>
               <li><a href="/projects" class="nav-link">Projets</a></li>
               <li><a href="/contact" class="nav-link">Contact</a></li>
             </ul>
@@ -78,7 +80,10 @@ const { title = "Portfolio | Douae Draoui", description = "Portfolio web de Doua
       </div>
     </footer>
 
-    <!-- Theme Toggle Script -->
+    <!-- Theme Toggle & Scroll Reveal Script -->
+    <script src="/scripts/scroll-reveal.ts" type="module">
+    </script>
+
     <script>
       const themeToggle = document.getElementById("theme-toggle");
       const html = document.documentElement;
@@ -100,17 +105,122 @@ const { title = "Portfolio | Douae Draoui", description = "Portfolio web de Doua
           themeToggle.textContent = theme === "dark" ? "☀️" : "🌙";
         }
       }
+
+      // Scroll Reveal Animation Handler
+      class ScrollReveal {
+        constructor(options = {}) {
+          const { threshold = 0.1, rootMargin = "0px 0px -50px 0px" } = options;
+          this.reveledElements = new Set();
+
+          this.observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting && !this.reveledElements.has(entry.target)) {
+                this.revealElement(entry.target);
+                this.reveledElements.add(entry.target);
+              }
+            });
+          }, { threshold, rootMargin });
+        }
+
+        revealElement(element) {
+          const animationType = 
+            element.dataset?.animation || this.getDefaultAnimation(element);
+          element.classList.add("scroll-reveal", animationType);
+          void element.offsetWidth;
+        }
+
+        getDefaultAnimation(element) {
+          const position = element.dataset?.position || "center";
+          const animations = {
+            left: "fade-in-left",
+            right: "fade-in-right",
+            top: "fade-in-down",
+            bottom: "fade-in-up",
+            center: "fade-in-up",
+          };
+          return animations[position] || "fade-in-up";
+        }
+
+        observe(elements) {
+          let nodeList;
+          if (typeof elements === "string") {
+            nodeList = Array.from(document.querySelectorAll(elements));
+          } else if (elements instanceof NodeList) {
+            nodeList = Array.from(elements);
+          } else {
+            nodeList = elements;
+          }
+          nodeList.forEach((el) => this.observer.observe(el));
+        }
+
+        observeAll() {
+          const elements = document.querySelectorAll("[data-reveal]");
+          this.observe(elements);
+          
+          const sections = document.querySelectorAll("section");
+          this.observe(Array.from(sections));
+          
+          const cards = document.querySelectorAll(
+            ".project-card, .glass-card, .timeline-card"
+          );
+          this.observe(Array.from(cards));
+        }
+
+        disconnect() {
+          this.observer.disconnect();
+        }
+      }
+
+      // Initialize on DOM ready
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initScrollReveal);
+      } else {
+        initScrollReveal();
+      }
+
+      function initScrollReveal() {
+        if ("IntersectionObserver" in window) {
+          const reveal = new ScrollReveal({
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px",
+          });
+          reveal.observeAll();
+          window.ScrollReveal = reveal;
+        }
+      }
     </script>
 
     <style>
-      /* Header Styles */
+      /* Header Styles - Glassmorphism Effect */
       .header {
-        background-color: var(--bg-primary);
-        border-bottom: 1px solid var(--border-color);
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
         position: sticky;
         top: 0;
         z-index: 100;
-        box-shadow: var(--shadow-sm);
+        box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+        transition: all var(--transition-fast);
+      }
+
+      /* Dark mode header */
+      [data-theme="dark"] .header {
+        background: rgba(32, 33, 36, 0.85);
+        border-bottom-color: rgba(255, 255, 255, 0.08);
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+      }
+
+      .header:hover {
+        background: rgba(255, 255, 255, 0.8);
+        border-bottom-color: rgba(255, 255, 255, 0.3);
+        box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.15);
+      }
+
+      [data-theme="dark"] .header:hover {
+        background: rgba(32, 33, 36, 0.95);
+        border-bottom-color: rgba(255, 255, 255, 0.12);
+        box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.5);
       }
 
       .navbar {
@@ -127,11 +237,12 @@ const { title = "Portfolio | Douae Draoui", description = "Portfolio web de Doua
         font-size: var(--font-size-2xl);
         font-weight: 700;
         color: var(--primary);
-        transition: color var(--transition-fast);
+        transition: all var(--transition-fast);
       }
 
       .logo:hover {
         color: var(--primary-dark);
+        transform: scale(1.05);
       }
 
       .logo-text {
@@ -140,10 +251,17 @@ const { title = "Portfolio | Douae Draoui", description = "Portfolio web de Doua
         justify-content: center;
         width: 2.5rem;
         height: 2.5rem;
-        background-color: var(--primary);
+        background: linear-gradient(135deg, var(--primary), var(--primary-dark));
         color: white;
         border-radius: var(--rounded-full);
         font-size: var(--font-size-lg);
+        box-shadow: 0 4px 15px rgba(26, 115, 232, 0.3);
+        transition: all var(--transition-fast);
+      }
+
+      .logo:hover .logo-text {
+        box-shadow: 0 6px 20px rgba(26, 115, 232, 0.5);
+        transform: translateY(-2px);
       }
 
       .nav-links {
@@ -157,20 +275,47 @@ const { title = "Portfolio | Douae Draoui", description = "Portfolio web de Doua
       .nav-link {
         color: var(--text-primary);
         font-weight: 500;
-        transition: color var(--transition-fast);
+        transition: all var(--transition-fast);
         text-decoration: none;
+        position: relative;
+        padding-bottom: var(--spacing-sm);
+      }
+
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 0%;
+        height: 2px;
+        background: linear-gradient(90deg, var(--primary), var(--secondary));
+        transition: width var(--transition-fast);
       }
 
       .nav-link:hover {
         color: var(--primary);
       }
 
+      .nav-link:hover::after {
+        width: 100%;
+      }
+
       .theme-toggle {
-        background: none;
-        border: none;
+        background: rgba(26, 115, 232, 0.1);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(26, 115, 232, 0.2);
         cursor: pointer;
         font-size: var(--font-size-xl);
-        padding: 0;
+        padding: var(--spacing-sm);
+        border-radius: var(--rounded-lg);
+        transition: all var(--transition-fast);
+      }
+
+      .theme-toggle:hover {
+        background: rgba(26, 115, 232, 0.2);
+        border-color: rgba(26, 115, 232, 0.4);
+        transform: scale(1.1);
       }
 
       /* Main Content */
@@ -202,11 +347,27 @@ const { title = "Portfolio | Douae Draoui", description = "Portfolio web de Doua
       .footer-links a {
         color: var(--text-secondary);
         font-weight: 500;
-        transition: color var(--transition-fast);
+        transition: all var(--transition-fast);
+        position: relative;
+      }
+
+      .footer-links a::after {
+        content: "";
+        position: absolute;
+        bottom: -4px;
+        left: 0;
+        width: 0%;
+        height: 2px;
+        background: var(--primary);
+        transition: width var(--transition-fast);
       }
 
       .footer-links a:hover {
         color: var(--primary);
+      }
+
+      .footer-links a:hover::after {
+        width: 100%;
       }
 
       /* Responsive */
